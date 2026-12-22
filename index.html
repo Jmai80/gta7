@@ -74,6 +74,8 @@ kbd {
 #loading { position: absolute; inset: 0; display: grid; place-items: center; background: var(--ink); z-index: 50; padding-inline: 16px; text-align: center; }
 #loading .t { font: 900 44px/1 var(--display); letter-spacing: 0.02em; }
 #loading p { color: var(--muted); margin: 10px 0 0; max-width: 34ch; }
+#laddaom { margin-top: 18px; padding: 12px 26px; border: 0; border-radius: 999px; background: #ffcf33; color: #14110a; font: 800 20px/1 var(--display); letter-spacing: 0.03em; }
+#laddaom[hidden] { display: none; }
 
 /* ---------------- title ---------------- */
 #title {
@@ -556,114 +558,41 @@ kbd {
   #street.show, #toast.show, #hint.show, #banner.show, #count.show { opacity: 1; }
 }
 </style>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.min.js">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.core.min.js">
-<link rel="modulepreload" href="src/main.js">
-<link rel="modulepreload" href="src/three.js">
-<link rel="modulepreload" href="src/game.js">
-<link rel="modulepreload" href="src/layout.js">
-<link rel="modulepreload" href="src/config.js">
-<link rel="modulepreload" href="src/rng.js">
-<link rel="modulepreload" href="src/collide.js">
-<link rel="modulepreload" href="src/vehicle.js">
-<link rel="modulepreload" href="src/traffic.js">
-<link rel="modulepreload" href="src/peds.js">
-<link rel="modulepreload" href="src/player.js">
-<link rel="modulepreload" href="src/mission.js">
-<link rel="modulepreload" href="src/pizza.js">
-<link rel="modulepreload" href="src/race.js">
-<link rel="modulepreload" href="src/racer.js">
-<link rel="modulepreload" href="src/flag.js">
-<link rel="modulepreload" href="src/samuel.js">
-<link rel="modulepreload" href="src/handover.js">
-<link rel="modulepreload" href="src/bikejob.js">
-<link rel="modulepreload" href="src/island.js">
-<link rel="modulepreload" href="src/route.js">
-<link rel="modulepreload" href="src/livs.js">
-<link rel="modulepreload" href="src/shop.js">
-<link rel="modulepreload" href="src/office.js">
-<link rel="modulepreload" href="src/safe.js">
-<link rel="modulepreload" href="src/leif.js">
-<link rel="modulepreload" href="src/opening.js">
-<link rel="modulepreload" href="src/upgrades.js">
-<link rel="modulepreload" href="src/jar.js">
-<link rel="modulepreload" href="src/factory.js">
-<link rel="modulepreload" href="src/errands.js">
-<link rel="modulepreload" href="src/salon.js">
-<link rel="modulepreload" href="src/barber.js">
-<link rel="modulepreload" href="src/fest.js">
-<link rel="modulepreload" href="src/sander.js">
-<link rel="modulepreload" href="src/beach.js">
-<link rel="modulepreload" href="src/longjump.js">
-<link rel="modulepreload" href="src/indoors.js">
-<link rel="modulepreload" href="src/interior.js">
-<link rel="modulepreload" href="src/birger.js">
-<link rel="modulepreload" href="src/hideout.js">
-<link rel="modulepreload" href="src/bikeshome.js">
-<link rel="modulepreload" href="src/nova.js">
-<link rel="modulepreload" href="src/chapel.js">
-<link rel="modulepreload" href="src/organ.js">
-<link rel="modulepreload" href="src/kyrkkaffe.js">
-<link rel="modulepreload" href="src/skattjakt.js">
-<link rel="modulepreload" href="src/lock.js">
-<link rel="modulepreload" href="src/flaskpost.js">
-<link rel="modulepreload" href="src/elsa.js">
-<link rel="modulepreload" href="src/concert.js">
-<link rel="modulepreload" href="src/homecoming.js">
-<link rel="modulepreload" href="src/beachhuts.js">
-<link rel="modulepreload" href="src/trees.js">
-<link rel="modulepreload" href="src/render.js">
-<link rel="modulepreload" href="src/shaders.js">
-<link rel="modulepreload" href="src/textures.js">
-<link rel="modulepreload" href="src/worldmesh.js">
-<link rel="modulepreload" href="src/models.js">
-<link rel="modulepreload" href="src/geom.js">
-<link rel="modulepreload" href="src/hud.js">
-<link rel="modulepreload" href="src/input.js">
-<link rel="modulepreload" href="src/audio.js">
-<link rel="modulepreload" href="src/radio.js">
-<link rel="modulepreload" href="src/southisle.js">
-<link rel="modulepreload" href="src/tivoli.js">
-<link rel="modulepreload" href="src/rides.js">
-<link rel="modulepreload" href="src/tivolijobs.js">
-<link rel="modulepreload" href="src/secrets.js">
-<link rel="modulepreload" href="src/pizzeria.js">
-<link rel="modulepreload" href="src/kitchen.js">
-<link rel="modulepreload" href="src/millroom.js">
-<link rel="modulepreload" href="src/mice.js">
-<link rel="modulepreload" href="src/insideview.js">
-<link rel="modulepreload" href="src/konditori.js">
-<link rel="modulepreload" href="src/guldbullen.js">
-<link rel="modulepreload" href="src/ankor.js">
-<link rel="modulepreload" href="src/odjuret.js">
-<link rel="modulepreload" href="src/propsview.js">
-<link rel="modulepreload" href="src/fyren.js">
-<link rel="modulepreload" href="src/skatbo.js">
-<link rel="modulepreload" href="src/fyrview.js">
-<link rel="modulepreload" href="src/vedbod.js">
-<link rel="modulepreload" href="src/kaffe.js">
-<link rel="modulepreload" href="src/kaffeview.js">
-<link rel="modulepreload" href="src/bageriet.js">
-<link rel="modulepreload" href="src/bullbageri.js">
-<link rel="modulepreload" href="src/westisle.js">
-<link rel="modulepreload" href="src/kexhall.js">
-<link rel="modulepreload" href="src/sjubydagen.js">
-<link rel="modulepreload" href="src/sjubyview.js">
-<link rel="modulepreload" href="src/kexkontor.js">
-<link rel="modulepreload" href="src/forbud.js">
-<link rel="modulepreload" href="src/forbudview.js">
-<link rel="modulepreload" href="src/bakview.js">
-<script type="module" src="src/main.js"></script>
+<script>
+// Laddar spelet. På nätet är allt packat i gta7.js (npm run build), lokalt körs src/ direkt.
+(function () {
+  var V = '1.19.2', q = new URLSearchParams(location.search), lokal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  var igang = function () { return window.__gta && window.__gta.state !== 'loading'; };
+  function sag(text) {
+    if (igang()) return;
+    var p = document.querySelector('#loading p'), k = document.getElementById('laddaom');
+    if (!p) { document.addEventListener('DOMContentLoaded', function () { sag(text); }); return; }
+    if (p.textContent.indexOf('Din webbläsare') !== 0) p.textContent = text;   // render.js har redan förklarat felet
+    k.hidden = false; k.onclick = function () { location.replace(location.pathname + '?ny=' + Date.now()); };
+  }
+  window.__gtaFel = function (e) { sag('Något gick fel när spelet skulle starta: ' + (e && e.message || e)); };
+  addEventListener('error', function (e) { if (e.message) window.__gtaFel(e); });
+  addEventListener('unhandledrejection', function (e) { window.__gtaFel(e.reason); });
+  function hamta(url, reserv) {
+    var s = document.createElement('script'); s.type = 'module'; s.src = url;
+    s.onerror = function () { if (reserv) hamta(reserv); else sag('Spelet gick inte att hämta. Kolla nätet och försök igen.'); };
+    document.head.appendChild(s);
+  }
+  if (q.has('src') || (lokal && !q.has('paket'))) hamta('src/main.js');
+  else hamta('gta7.js?v=' + V + (q.has('ny') ? '&ny=' + q.get('ny') : ''), 'src/main.js');
+  setTimeout(function () { sag('Det här tar ovanligt lång tid. Vänta lite till, eller ladda om.'); }, 20000);
+})();
+</script>
 <script src="https://jmai80.github.io/hem.js" data-spel="GTA 7" defer></script>
 </head>
 <body>
 <div id="game" class="kind-touch">
   <canvas id="c" aria-label="Spelvärlden"></canvas>
 
-  <div id="loading"><div><div class="t">GTA 7</div><p>Bygger Sjuby …</p></div></div>
+  <div id="loading"><div><div class="t">GTA 7</div><p>Bygger Sjuby …</p><button id="laddaom" hidden>LADDA OM</button></div></div>
 
   <div id="title" hidden>
-    <div class="ver">Version 1.19.1 · Sjuby, Norrholmen, Söderholmen och Västerholmen</div>
+    <div class="ver">Version 1.19.2 · Sjuby, Norrholmen, Söderholmen och Västerholmen</div>
     <div class="brand">
       <div class="plate" aria-label="GTA 7">
         <div class="eu"><i></i>S</div>

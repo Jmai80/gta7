@@ -1,11 +1,16 @@
 {
   "name": "gta7",
-  "version": "1.19.1",
+  "version": "1.19.2",
   "private": true,
   "description": "GTA 7 – ett litet GTA-inspirerat skämtspel i three.js, byggt för mobilen.",
   "type": "module",
   "scripts": {
-    "test": "node test/sim.mjs && node test/extras.mjs && node test/missions.mjs",
+    "build": "node tools/bygg.mjs",
+    "test": "node test/paket.mjs && node test/sim.mjs && node test/extras.mjs && node test/missions.mjs",
     "start": "python3 -m http.server 8000"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "three": "0.184.0"
   }
 }

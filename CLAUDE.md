@@ -28,7 +28,7 @@ Senast uppdaterad 23 oktober 2026, efter version 1.19 – **början på kapitel 
 ## 1. Projektet på en minut
 
 - **GTA 7** ("Grovt Tillgrepp av Automobil") är ett mobilanpassat GTA-skämtspel i webbläsaren. Staden heter **Sjuby**, ön norr om stan heter **Norrholmen** (dit leder norra bron, x = 40), ön söder om stan heter **Söderholmen** (södra bron, x = −40, från v1.6) och ön väster om stan heter **Västerholmen** (västra bron, z = −40, öppen från del 18, v1.18).
-- three.js 0.184 laddas från jsDelivr via `src/three.js`. Det finns **inget byggsteg**, bara vanliga ES-moduler. Allt är procedurellt: inga bild-, modell- eller ljudfiler (ljudet syntetiseras i Web Audio, typsnitten ligger i `fonts/`).
+- three.js 0.184 laddas från jsDelivr via `src/three.js`. `src/` är vanliga ES-moduler som körs direkt lokalt. Till nätet packas allt till **`gta7.js`** med `npm run build` (från v1.19.2). Allt är procedurellt: inga bild-, modell- eller ljudfiler (ljudet syntetiseras i Web Audio, typsnitten ligger i `fonts/`).
 - **Simuleringen** (fysik, trafik, folk, spelare, uppdrag) är ren JavaScript utan three.js. Den kör i fast 60 Hz och testas i Node. **Renderingen** (`render.js`, `shaders.js`, `worldmesh.js`, `models.js` med flera) är separat.
 - Spelet ligger på **https://jmai80.github.io/gta7/**. GitHub Pages byggs från `main`, repots rot.
 - Version 1.19 innehåller:
@@ -201,10 +201,11 @@ Allt som syns i spelet ska använda de nya namnen.
 
 ## 6. Leveranschecklista
 
-1. `npm test` är grönt (alla tre raderna "passed").
+1. **`npm install && npm run build`** efter varje ändring i `src/`: sidan på nätet laddar den packade filen `gta7.js`, inte `src/`. Sedan ska `npm test` vara grönt (alla fyra raderna "passed").
 2. En webbläsargenomgång av det du ändrat, i `phone` (390×844) och gärna `land` (844×390). Kontrollera att den slutar med `logs []` och **titta på skärmdumparna**.
 3. Versionen är höjd på alla ställen (`X.Y` för nytt innehåll, `X.Y.Z` för en buggfix):
    - `package.json`: `"version": "X.Y.Z"`,
+   - `index.html`: `var V = 'X.Y.Z'` i laddskriptet (annars kan telefonen få en gammal `gta7.js`),
    - `index.html`:
      - `<div class="ver">Version X.Y · Sjuby, Norrholmen och Söderholmen</div>` – med hela numret `X.Y.Z` vid en buggfix (användaren läser versionen på startskärmen för att se att uppdateringen kommit),
      - slutskärmen `#endcard`: `aria-label="Version X.Y klar"` och "Det var version X.Y." i `.note`,

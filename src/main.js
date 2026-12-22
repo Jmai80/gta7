@@ -946,6 +946,6 @@ window.__gta = {
   organKey, organStop, lockTurn, lockType, lockTry, lockStop, askTip: () => game.mission.askTip(),
 };
 
-const start = (data) => boot(data || {}).catch((e) => console.error(e));
+const start = (data) => boot(data || {}).catch((e) => { console.error(e); window.__gtaFel?.(e); }); // (v1.19.2) the loading screen says what went wrong
 if (window.claude?.hot?.ready) window.claude.hot.ready(start);
 else start(window.claude?.hot?.data ?? {});
